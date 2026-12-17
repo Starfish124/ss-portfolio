@@ -20,7 +20,7 @@ import { XAxis } from "@/components/charts/x-axis";
 const INK = "#111111";
 const INK_2 = "#565656";
 const INK_3 = "#8a8a8a";
-const EMBER = "#b45a1e";
+const PLUM = "#4a2f73";
 
 // cumulative green tests: July points are real merge checkpoints,
 // later points are the dates each new suite was last pushed green
@@ -48,7 +48,7 @@ const TESTS_BY_SYSTEM = [
 ];
 
 const RATIOS = [
-  { label: "LOCAL RUNTIME", value: 9, maxValue: 13, color: EMBER },
+  { label: "LOCAL RUNTIME", value: 9, maxValue: 13, color: PLUM },
   { label: "PBC AUTO MATCH", value: 12, maxValue: 14, color: INK_2 },
   { label: "BLUEPRINT LAYERS", value: 7, maxValue: 7, color: INK_3 },
 ];
@@ -110,8 +110,8 @@ export default function Impact() {
             <Grid horizontal numTicksRows={4} />
             <Area
               dataKey="tests"
-              fill={EMBER}
-              stroke={EMBER}
+              fill={PLUM}
+              stroke={PLUM}
               fillOpacity={0.14}
               strokeWidth={2}
             />
@@ -141,7 +141,7 @@ export default function Impact() {
           >
             <div className="mx-auto aspect-square w-full max-w-72">
               <RingChart data={RATIOS} strokeWidth={11} ringGap={7} baseInnerRadius={52}>
-                <Ring index={0} color={EMBER} />
+                <Ring index={0} color={PLUM} />
                 <Ring index={1} color={INK_2} />
                 <Ring index={2} color={INK_3} />
                 <RingCenter defaultLabel="RATIOS" />

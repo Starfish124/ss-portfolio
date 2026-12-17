@@ -285,7 +285,7 @@ export default function Decomposition() {
 
         {/* progress rail */}
         <div className="absolute bottom-6 right-4 top-20 w-px bg-black/10 sm:right-6">
-          <motion.div style={railScale} className="h-full w-px origin-top bg-ember" />
+          <motion.div style={railScale} className="h-full w-px origin-top bg-plum" />
         </div>
       </div>
     </div>

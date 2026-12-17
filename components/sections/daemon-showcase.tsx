@@ -110,7 +110,7 @@ export default function DaemonShowcase() {
         {/* jarvis console — open transcript */}
         <div className="flex min-h-44 flex-col">
           <p className="mb-3 flex items-center gap-2 font-mono text-[10px] tracking-[0.3em] text-black/70">
-            <span className="blink inline-block h-1.5 w-1.5 rounded-full bg-ember" />
+            <span className="blink inline-block h-1.5 w-1.5 rounded-full bg-plum" />
             JARVIS LIVE
           </p>
           <p className="caret text-lg font-medium leading-relaxed text-black/85 sm:text-3xl">

@@ -95,7 +95,7 @@ function ProjectRow({ p, i }: { p: Project; i: number }) {
                   {p.stack.join("  ·  ")}
                 </p>
                 <p className="mt-2 flex items-center gap-1.5 font-mono text-[9px] tracking-[0.18em] text-black/40">
-                  <span className="blink inline-block h-1 w-1 rounded-full bg-ember" />
+                  <span className="blink inline-block h-1 w-1 rounded-full bg-plum" />
                   {p.status}
                 </p>
               </div>
