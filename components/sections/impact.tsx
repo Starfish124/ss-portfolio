@@ -35,14 +35,15 @@ const TESTS_OVER_TIME = [
 ];
 
 const TESTS_BY_SYSTEM = [
-  { name: "GT-CODE", tests: 553 },
-  { name: "GT-ASSURE", tests: 105 },
+  { name: "CODE", tests: 553 },
+  { name: "ASSURE", tests: 105 },
+  { name: "JOBS", tests: 79 },
   { name: "STRIDE", tests: 65 },
-  { name: "GLASSBOX", tests: 63 },
+  { name: "GLASS", tests: 63 },
 ];
 
 const RATIOS = [
-  { label: "LOCAL RUNTIME", value: 8, maxValue: 11, color: EMBER },
+  { label: "LOCAL RUNTIME", value: 11, maxValue: 16, color: EMBER },
   { label: "PBC AUTO MATCH", value: 12, maxValue: 14, color: INK_2 },
   { label: "BLUEPRINT LAYERS", value: 7, maxValue: 7, color: INK_3 },
 ];
@@ -97,7 +98,7 @@ export default function Impact() {
       <div className="space-y-14">
         <ChartBlock
           title="TESTS GREEN OVER JULY"
-          sub="Shipped test counts at their real merge checkpoints."
+          sub="The first month. Shipped test counts at their real merge checkpoints."
           note="GT CODE 553 · GT ASSURE 105 · STRIDE 65 · GLASSBOX 63"
         >
           <AreaChart data={TESTS_OVER_TIME} aspectRatio="16 / 7">
@@ -117,8 +118,8 @@ export default function Impact() {
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-10">
           <ChartBlock
             title="TEST SUITE BY SYSTEM"
-            sub="Where the 786 green tests live."
-            note="COUNTED AT THE LAST GREEN RUN OF EACH SUITE"
+            sub="Where the 899 green tests live."
+            note="GT CODE 553 · GT ASSURE 105 · JOB AGENT 79 · GLASSBOX 63 · PLUS ORBIT 21 · AEROSPACE 13 · COUNTED AT THE LAST GREEN RUN OF EACH SUITE"
           >
             <BarChart data={TESTS_BY_SYSTEM} xDataKey="name" aspectRatio="16 / 9" barGap={0.35}>
               <Grid horizontal numTicksRows={4} />
@@ -130,8 +131,8 @@ export default function Impact() {
 
           <ChartBlock
             title="COVERAGE RATIOS"
-            sub="How much of the month runs without the cloud."
-            note="LOCAL RUNTIME 8/11 SYSTEMS · PBC AUTO MATCH 12/14 · BLUEPRINT LAYERS 7/7"
+            sub="How much of the work runs without the cloud."
+            note="LOCAL RUNTIME 11/16 SYSTEMS · PBC AUTO MATCH 12/14 · BLUEPRINT LAYERS 7/7"
           >
             <div className="mx-auto aspect-square w-full max-w-72">
               <RingChart data={RATIOS} strokeWidth={11} ringGap={7} baseInnerRadius={52}>

@@ -141,6 +141,50 @@ export default function Glyph({ code }: { code: string }) {
           ))}
         </Frame>
       );
+    case "GT-FRAMEWORK":
+      // the gate: two posts, a bar, and the check that lets an agent through
+      return (
+        <Frame>
+          <path d="M6 27V7M26 27V7M6 11h20" {...S} />
+          <path d="M11 19l3.5 3.5L21 15" {...S} className="g-draw" />
+        </Frame>
+      );
+    case "AEROSPACE":
+      // a star with a planet in transit, and the dip it leaves in the light curve
+      return (
+        <Frame>
+          <circle cx="16" cy="12" r="7" {...S} />
+          <circle cx="13" cy="13" r="1.8" fill={S.stroke} className="g-align-a" />
+          <path d="M4 25h8v3h8v-3h8" {...S} opacity={0.6} />
+        </Frame>
+      );
+    case "ORBIT":
+      // one index in the middle, a second machine circling it
+      return (
+        <Frame>
+          <ellipse cx="16" cy="16" rx="12" ry="5.5" {...S} opacity={0.5} />
+          <rect x="13.5" y="13.5" width="5" height="5" fill={S.stroke} />
+          <circle cx="27" cy="14" r="1.8" fill={S.stroke} className="g-pulse" />
+        </Frame>
+      );
+    case "DATASECURE":
+      // shield with the check drawing in
+      return (
+        <Frame>
+          <path d="M16 4l10 4v8c0 6-4.5 10-10 12C10.5 26 6 22 6 16V8l10-4z" {...S} />
+          <path d="M11.5 15.5l3.5 3.5L21 12.5" {...S} className="g-draw" />
+        </Frame>
+      );
+    case "JOB-AGENT":
+      // a form filling in, with the submit button left for the human
+      return (
+        <Frame>
+          <rect x="6" y="4" width="20" height="24" {...S} />
+          <rect x="10" y="9" width="12" height="1.6" fill={S.stroke} className="g-type" />
+          <line x1="10" y1="15" x2="22" y2="15" {...S} opacity={0.45} />
+          <rect x="15" y="20" width="7" height="4" {...S} className="blink" />
+        </Frame>
+      );
     default:
       return (
         <Frame>

@@ -19,11 +19,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ss-portfolio-delta.vercel.app"),
   title: "SARVESH SINGH · AI SYSTEMS",
   description:
-    "One month of output: eleven AI systems. Local coding agents, audit copilots, a wearable holographic HUD, an always on voice assistant. Local models, sovereign data.",
+    "Sixteen AI systems shipped since July 2026. Local coding agents, audit copilots, a wearable holographic HUD, an always on voice assistant, an exoplanet search. Local models, sovereign data.",
   openGraph: {
     title: "SARVESH SINGH · AI SYSTEMS",
     description:
-      "Eleven AI systems shipped in thirty days. Scroll to take the processor apart.",
+      "Sixteen AI systems shipped since July 2026. Scroll to take the processor apart.",
     type: "website",
     siteName: "SARVESH SINGH",
     url: "/",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SARVESH SINGH · AI SYSTEMS",
     description:
-      "Eleven AI systems shipped in thirty days. Scroll to take the processor apart.",
+      "Sixteen AI systems shipped since July 2026. Scroll to take the processor apart.",
   },
   robots: { index: true, follow: true },
 };

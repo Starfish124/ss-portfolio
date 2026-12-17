@@ -18,7 +18,7 @@ export default function Stats() {
         ))}
       </Reveal>
       <p className="mt-6 font-mono text-[10px] tracking-wider text-black/35">
-        553 + 105 + 63 + 65 tests, all green at last run.
+        553 + 105 + 79 + 65 + 63 + 21 + 13 tests and checks, all green at last run.
       </p>
     </section>
   );

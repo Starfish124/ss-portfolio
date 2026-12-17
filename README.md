@@ -1,9 +1,9 @@
 # SARVESH//SINGH — AI Systems Portfolio
 
-One-page portfolio of the July 2026 build month. Pearl-white monochrome, no boxes:
+One-page portfolio of the work shipped since July 2026. Pearl-white monochrome, no boxes:
 the centerpiece is a scroll-driven 3D processor package (CSS `preserve-3d`, no WebGL)
 that decomposes as you scroll — lid off → CPU die raised → NPU core grid exposed →
-eleven cores (one per shipped system) deploy outward into the index.
+sixteen cores (one per shipped system) deploy outward into the index.
 
 ## Stack
 

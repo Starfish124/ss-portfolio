@@ -33,7 +33,7 @@ export default function Nav() {
           ))}
         </nav>
         <div className="font-mono text-[10px] tracking-[0.28em] text-black/50">
-          JUL 2026
+          DEC 2026
         </div>
       </div>
       <motion.div className="h-px origin-left bg-ember" style={{ scaleX: progress }} />

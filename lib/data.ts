@@ -176,11 +176,86 @@ export const PROJECTS: Project[] = [
       { k: "GPU", v: "NONE, PURE TTY" },
     ],
   },
+  {
+    idx: "12",
+    code: "GT-FRAMEWORK",
+    name: "GT Agent Framework",
+    sub: "How a Big Six team builds and gates Copilot Studio agents",
+    desc: "The method, the code and the gate behind complex Copilot Studio agents, written from two agents built and measured on a real tenant. One answers Dutch fraud case law questions where every sentence carries a verbatim quote that a formula checks before the user sees it. The other explains ledger exceptions that an Office Script computed, so the script counts and the model only explains. No agent reaches a second user until it passes five steps: a YAML check in CI, a golden set at 90 percent or better, a refusal set at 100 percent, a red team attack and a review.",
+    cls: "ENTERPRISE",
+    status: "PUBLIC · IN USE",
+    stack: ["Copilot Studio", "Power Automate", "Power Fx", "Office Scripts", "Python"],
+    metrics: [
+      { k: "GATE STEPS", v: "5" },
+      { k: "DOCS", v: "14" },
+      { k: "REFERENCE AGENTS", v: "2" },
+    ],
+  },
+  {
+    idx: "13",
+    code: "AEROSPACE",
+    name: "Aerospace",
+    sub: "Exoplanet transit search on public TESS data, on one Mac mini",
+    desc: "A blind box least squares search over TESS light curves with vetting that tells planets from eclipsing binaries and glitches. It recovered WASP-18 b and Pi Mensae c with no period hint, then a nightly job worked through 40 sectors. Candidates that pass vetting and appear in neither the TOI catalog nor the NASA Exoplanet Archive are flagged for a manual look, and none is claimed as a planet. Alongside it sit a Falcon 9 ascent simulator built from public numbers and a PPO lander that lands softly 93 percent of the time. No language model anywhere in the loop.",
+    cls: "PERSONAL",
+    status: "SCANNING NIGHTLY",
+    stack: ["Python", "lightkurve", "astropy BLS", "stable-baselines3", "launchd"],
+    metrics: [
+      { k: "LIGHT CURVES SEARCHED", v: "787K" },
+      { k: "SECTORS SCANNED", v: "40" },
+      { k: "CANDIDATES FLAGGED", v: "543" },
+    ],
+  },
+  {
+    idx: "14",
+    code: "ORBIT",
+    name: "Orbit",
+    sub: "Every file on every Mac you own, searchable offline from one terminal",
+    desc: "One SQLite file holds the file list and the full text of every repo on this Mac and on your other Macs, refreshed over ssh every 15 minutes, so search and preview work with the Wi-Fi off. On top sit four tabs: files, a wall of live Claude Code sessions showing who is waiting on you, side projects capped at five cards, and a ladder of build it yourself exercises checked by tests. It never writes to a repo, and a reply can never land in a permission prompt.",
+    cls: "OPEN SOURCE",
+    status: "PUBLIC · MIT",
+    stack: ["Python", "SQLite FTS5", "Textual", "ssh", "launchd"],
+    metrics: [
+      { k: "CHECKS", v: "21" },
+      { k: "LADDER STAGES", v: "9 × 8" },
+      { k: "REFRESH", v: "15 MIN" },
+    ],
+  },
+  {
+    idx: "15",
+    code: "DATASECURE",
+    name: "DataSecure",
+    sub: "A free cyber protection kit for people who are not into tech",
+    desc: "One pasted line installs a page that runs only on your own Mac. It checks disk encryption, firewall, updates and screen lock, and walks through each fix in plain words. A private shield encrypts every website lookup and blocks trackers, a leak check tests a password without it leaving the machine, a live list shows which app talks to which company in which country, and ready made GDPR letters ask data brokers to delete you. No account, no dependencies, nothing collected.",
+    cls: "OPEN SOURCE",
+    status: "PUBLIC · v0.1",
+    stack: ["Ruby", "Vanilla JS", "DNS over HTTPS", "launchd", "HIBP k-anonymity"],
+    metrics: [
+      { k: "DEPENDENCIES", v: "0" },
+      { k: "INSTALL", v: "3 MIN" },
+      { k: "DATA COLLECTED", v: "NONE" },
+    ],
+  },
+  {
+    idx: "16",
+    code: "JOB-AGENT",
+    name: "Stride Job Agent",
+    sub: "A job application agent that stops before Submit",
+    desc: "Paste a CV once and it becomes a list of facts you tick off one by one. The agent finds jobs, scores each for fit and explains the score, then writes a CV and cover letter only from those facts. A mechanical checker blocks any number, skill or job title that is not in them. A browser agent fills in the employer's form in your own Chrome and waits for you to press Submit. Runs on your own machine with Claude Code, an Anthropic key or any OpenAI compatible API, local models included.",
+    cls: "OPEN SOURCE",
+    status: "PUBLIC · 79 CHECKS",
+    stack: ["TypeScript", "Node 23", "Claude Code", "Claude in Chrome", "pdf-lib"],
+    metrics: [
+      { k: "CHECKS", v: "79" },
+      { k: "INVENTED FACTS", v: "0 ALLOWED" },
+      { k: "AUTO SUBMIT", v: "OFF BY DEFAULT" },
+    ],
+  },
 ];
 
 export const STATS = [
-  { value: 11, suffix: "", label: "SYSTEMS SHIPPED", note: "30 days" },
-  { value: 786, suffix: "", label: "TESTS GREEN", note: "553+105+63+65" },
+  { value: 16, suffix: "", label: "SYSTEMS SHIPPED", note: "since July 2026" },
+  { value: 899, suffix: "", label: "TESTS GREEN", note: "553+105+79+65+63+21+13" },
   { value: 5, suffix: "", label: "ALWAYS ON DAEMONS", note: "launchd" },
   { value: 100, suffix: "%", label: "LOCAL INFERENCE", note: "client data path" },
 ];
@@ -200,6 +275,10 @@ export const TICKER = [
   "ALWAYS ON",
   "SOVEREIGN DATA",
   "ZERO CLOUD CALLS",
+  "TESS LIGHT CURVES",
+  "SQLITE FTS5",
+  "STOPS BEFORE SUBMIT",
+  "COPILOT STUDIO",
 ];
 
 export const ARSENAL: { group: string; items: string[] }[] = [
@@ -213,7 +292,7 @@ export const ARSENAL: { group: string; items: string[] }[] = [
   },
   {
     group: "LANGUAGES",
-    items: ["Python", "TypeScript", "Swift", "C++ (ESP32)", "SQL"],
+    items: ["Python", "TypeScript", "Swift", "Ruby", "C++ (ESP32)", "SQL", "Power Fx"],
   },
   {
     group: "PLATFORM",
@@ -229,6 +308,10 @@ export const ARSENAL: { group: string; items: string[] }[] = [
       "launchd",
       "Raspberry Pi",
       "ESP32-S3",
+      "Copilot Studio",
+      "Power Automate",
+      "Textual",
+      "astropy",
     ],
   },
 ];
