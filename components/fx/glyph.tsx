@@ -74,24 +74,6 @@ export default function Glyph({ code }: { code: string }) {
           <rect x="8" y="20" width="4" height="2" fill={S.stroke} className="blink" />
         </Frame>
       );
-    case "JARVIS":
-      // voice: equalizer bars
-      return (
-        <Frame>
-          {[8, 13.5, 19, 24.5].map((x, i) => (
-            <rect
-              key={x}
-              x={x - 1}
-              y="8"
-              width="2"
-              height="16"
-              fill={S.stroke}
-              className="g-bar"
-              style={{ animationDelay: `${i * 0.18}s` }}
-            />
-          ))}
-        </Frame>
-      );
     case "HIT-COCKPIT":
       // reconciliation: two ledger bars slide into alignment
       return (
@@ -111,68 +93,12 @@ export default function Glyph({ code }: { code: string }) {
           <rect x="11" y="15" width="16" height="12" {...S} className="g-slide" />
         </Frame>
       );
-    case "CPI-MOTOR":
-      // a chip pulsing inside a browser window — the model lives in the tab
-      return (
-        <Frame>
-          <rect x="4" y="6" width="24" height="20" {...S} />
-          <line x1="4" y1="11" x2="28" y2="11" {...S} opacity={0.6} />
-          <rect x="12" y="15" width="8" height="7" fill={S.stroke} className="g-pulse" />
-          <path d="M14 15v-2m4 2v-2m-4 11v-2m4 2v-2m-6-5h-2m14 0h-2m-10 3h-2m14 0h-2" {...S} />
-        </Frame>
-      );
-    case "PI-NETRUNNER":
-      // tiny TFT with a live pixel and signal ticks
-      return (
-        <Frame>
-          <rect x="5" y="8" width="22" height="16" {...S} />
-          <rect x="9" y="12" width="3" height="3" fill={S.stroke} className="blink" />
-          {[17, 20.5, 24].map((x, i) => (
-            <line
-              key={x}
-              x1={x}
-              y1={21 - (i + 1) * 2.6}
-              x2={x}
-              y2="21"
-              {...S}
-              className="g-bar"
-              style={{ animationDelay: `${i * 0.25}s` }}
-            />
-          ))}
-        </Frame>
-      );
     case "GT-FRAMEWORK":
       // the gate: two posts, a bar, and the check that lets an agent through
       return (
         <Frame>
           <path d="M6 27V7M26 27V7M6 11h20" {...S} />
           <path d="M11 19l3.5 3.5L21 15" {...S} className="g-draw" />
-        </Frame>
-      );
-    case "AEROSPACE":
-      // a star with a planet in transit, and the dip it leaves in the light curve
-      return (
-        <Frame>
-          <circle cx="16" cy="12" r="7" {...S} />
-          <circle cx="13" cy="13" r="1.8" fill={S.stroke} className="g-align-a" />
-          <path d="M4 25h8v3h8v-3h8" {...S} opacity={0.6} />
-        </Frame>
-      );
-    case "ORBIT":
-      // one index in the middle, a second machine circling it
-      return (
-        <Frame>
-          <ellipse cx="16" cy="16" rx="12" ry="5.5" {...S} opacity={0.5} />
-          <rect x="13.5" y="13.5" width="5" height="5" fill={S.stroke} />
-          <circle cx="27" cy="14" r="1.8" fill={S.stroke} className="g-pulse" />
-        </Frame>
-      );
-    case "DATASECURE":
-      // shield with the check drawing in
-      return (
-        <Frame>
-          <path d="M16 4l10 4v8c0 6-4.5 10-10 12C10.5 26 6 22 6 16V8l10-4z" {...S} />
-          <path d="M11.5 15.5l3.5 3.5L21 12.5" {...S} className="g-draw" />
         </Frame>
       );
     case "JOB-AGENT":
@@ -183,6 +109,34 @@ export default function Glyph({ code }: { code: string }) {
           <rect x="10" y="9" width="12" height="1.6" fill={S.stroke} className="g-type" />
           <line x1="10" y1="15" x2="22" y2="15" {...S} opacity={0.45} />
           <rect x="15" y="20" width="7" height="4" {...S} className="blink" />
+        </Frame>
+      );
+    case "GT-PROPOSAL":
+      // a proposal page whose price is counted by code: text lines, then a sum bar
+      return (
+        <Frame>
+          <rect x="7" y="4" width="18" height="24" {...S} />
+          <line x1="11" y1="10" x2="21" y2="10" {...S} opacity={0.45} />
+          <line x1="11" y1="14" x2="21" y2="14" {...S} opacity={0.45} />
+          <rect x="11" y="20" width="10" height="3" fill={S.stroke} className="g-type" />
+        </Frame>
+      );
+    case "STRIDE-SERVICE":
+      // record a task: screen with a border and the red dot of a recording
+      return (
+        <Frame>
+          <rect x="4" y="7" width="24" height="16" {...S} />
+          <path d="M12 27h8M16 23v4" {...S} opacity={0.6} />
+          <circle cx="16" cy="15" r="3" fill={S.stroke} className="g-pulse" />
+        </Frame>
+      );
+    case "GREENAI":
+      // a sprout: stem, two leaves, and the charge it trickles out
+      return (
+        <Frame>
+          <path d="M16 28V14" {...S} />
+          <path d="M16 16c-6 0-9-3-9-8 6 0 9 3 9 8zM16 20c5 0 8-2.5 8-7-5 0-8 2.5-8 7z" {...S} />
+          <rect x="11" y="27" width="10" height="1.6" fill={S.stroke} className="g-type" />
         </Frame>
       );
     default:

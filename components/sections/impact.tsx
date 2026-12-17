@@ -22,7 +22,8 @@ const INK_2 = "#565656";
 const INK_3 = "#8a8a8a";
 const EMBER = "#b45a1e";
 
-// cumulative green tests at real merge checkpoints (July 2026)
+// cumulative green tests: July points are real merge checkpoints,
+// later points are the dates each new suite was last pushed green
 const TESTS_OVER_TIME = [
   { date: new Date("2026-07-01"), tests: 0 },
   { date: new Date("2026-07-04"), tests: 63 },
@@ -32,18 +33,22 @@ const TESTS_OVER_TIME = [
   { date: new Date("2026-07-20"), tests: 593 },
   { date: new Date("2026-07-23"), tests: 763 },
   { date: new Date("2026-07-24"), tests: 786 },
+  { date: new Date("2026-08-10"), tests: 863 },
+  { date: new Date("2026-10-05"), tests: 942 },
+  { date: new Date("2026-12-17"), tests: 942 },
 ];
 
 const TESTS_BY_SYSTEM = [
   { name: "CODE", tests: 553 },
   { name: "ASSURE", tests: 105 },
   { name: "JOBS", tests: 79 },
+  { name: "BIDS", tests: 77 },
   { name: "STRIDE", tests: 65 },
   { name: "GLASS", tests: 63 },
 ];
 
 const RATIOS = [
-  { label: "LOCAL RUNTIME", value: 11, maxValue: 16, color: EMBER },
+  { label: "LOCAL RUNTIME", value: 9, maxValue: 13, color: EMBER },
   { label: "PBC AUTO MATCH", value: 12, maxValue: 14, color: INK_2 },
   { label: "BLUEPRINT LAYERS", value: 7, maxValue: 7, color: INK_3 },
 ];
@@ -97,9 +102,9 @@ export default function Impact() {
 
       <div className="space-y-14">
         <ChartBlock
-          title="TESTS GREEN OVER JULY"
-          sub="The first month. Shipped test counts at their real merge checkpoints."
-          note="GT CODE 553 · GT ASSURE 105 · STRIDE 65 · GLASSBOX 63"
+          title="TESTS GREEN OVER 2026"
+          sub="Shipped test counts, from the first suite in July to the last in October."
+          note="GT CODE 553 · GT ASSURE 105 · JOB AGENT 79 · GT PROPOSAL 77 · STRIDE 65 · GLASSBOX 63"
         >
           <AreaChart data={TESTS_OVER_TIME} aspectRatio="16 / 7">
             <Grid horizontal numTicksRows={4} />
@@ -118,8 +123,8 @@ export default function Impact() {
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-10">
           <ChartBlock
             title="TEST SUITE BY SYSTEM"
-            sub="Where the 899 green tests live."
-            note="GT CODE 553 · GT ASSURE 105 · JOB AGENT 79 · GLASSBOX 63 · PLUS ORBIT 21 · AEROSPACE 13 · COUNTED AT THE LAST GREEN RUN OF EACH SUITE"
+            sub="Where the 942 green tests live."
+            note="GT CODE 553 · GT ASSURE 105 · JOB AGENT 79 · GT PROPOSAL 77 · STRIDE 65 · GLASSBOX 63 · COUNTED AT THE LAST GREEN RUN OF EACH SUITE"
           >
             <BarChart data={TESTS_BY_SYSTEM} xDataKey="name" aspectRatio="16 / 9" barGap={0.35}>
               <Grid horizontal numTicksRows={4} />
@@ -132,7 +137,7 @@ export default function Impact() {
           <ChartBlock
             title="COVERAGE RATIOS"
             sub="How much of the work runs without the cloud."
-            note="LOCAL RUNTIME 11/16 SYSTEMS · PBC AUTO MATCH 12/14 · BLUEPRINT LAYERS 7/7"
+            note="LOCAL RUNTIME 9/13 SYSTEMS · PBC AUTO MATCH 12/14 · BLUEPRINT LAYERS 7/7"
           >
             <div className="mx-auto aspect-square w-full max-w-72">
               <RingChart data={RATIOS} strokeWidth={11} ringGap={7} baseInnerRadius={52}>

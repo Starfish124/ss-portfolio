@@ -19,7 +19,7 @@ import { PROJECTS } from "@/lib/data";
  * Pure CSS 3D driven by scroll progress; no WebGL, phone-first.
  */
 
-const CORES = PROJECTS.map((p) => p.code);
+const CORES = [...PROJECTS.map((p) => p.code), "SS", "2026"];
 
 function Caption({
   p,
@@ -122,14 +122,14 @@ export default function Decomposition() {
           style={{ opacity: nameOpacity, y: nameY }}
           className="relative z-10 mx-auto w-full max-w-6xl px-5 pt-24 sm:px-8 sm:pt-28"
         >
-          <p className="kicker mb-4">JULY TO DECEMBER 2026 · SIX MONTHS OF OUTPUT</p>
+          <p className="kicker mb-4">2026 · ONE YEAR OF OUTPUT</p>
           <h1 className="text-[12vw] font-bold leading-[0.88] tracking-tight text-black sm:text-8xl">
             SARVESH
             <br />
             <span className="stroke-text">SINGH</span>
           </h1>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-black/65 sm:text-lg">
-            AI systems engineer. I shipped sixteen systems since July and
+            AI systems engineer. Thirteen systems shipped in 2026 and
             this is the processor they run on. Scroll to take it apart.
           </p>
         </motion.div>
@@ -180,7 +180,7 @@ export default function Decomposition() {
               className="absolute inset-0 border border-black/25 bg-[#e9e6de] shadow-[0_0_0_1px_rgb(255_255_255/0.5)_inset]"
             >
               <span className="absolute bottom-[4%] left-[5%] font-mono text-[7px] tracking-[0.2em] text-black/40">
-                SS PKG · 2026.12
+                SS PKG · 2026
               </span>
               <span className="absolute right-[5%] top-[4%] font-mono text-[7px] tracking-[0.2em] text-black/40">
                 NL
@@ -202,7 +202,7 @@ export default function Decomposition() {
               className="absolute inset-[24%]"
             >
               <div
-                className="grid h-full w-full grid-cols-4 grid-rows-4 gap-[4%]"
+                className="grid h-full w-full grid-cols-5 grid-rows-3 gap-[4%]"
                 style={{ transformStyle: "preserve-3d" }}
               >
                 {CORES.map((c, i) => (
@@ -232,7 +232,7 @@ export default function Decomposition() {
                 SS CORE
               </span>
               <span className="absolute bottom-[6%] right-[7%] font-mono text-[6.5px] tracking-[0.2em] text-black/40 sm:text-[8px]">
-                16 SYSTEMS · 2026
+                13 SYSTEMS · 2026
               </span>
             </motion.div>
           </motion.div>
@@ -257,7 +257,7 @@ export default function Decomposition() {
               p={p}
               range={[0.52, 0.72]}
               kicker="NPU EXPOSED"
-              line="The neural engine. Sixteen cores, most of them running on hardware I control."
+              line="The neural engine. Thirteen cores, most of them running on hardware I control."
             />
             <Caption
               p={p}
